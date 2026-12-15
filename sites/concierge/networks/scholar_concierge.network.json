@@ -1,0 +1,45 @@
+{
+  "llm_config": {
+    "model_name": "gpt-4o-mini"
+  },
+  "tools": [
+    {
+      "name": "scholar_concierge_coordinator",
+      "function": {
+        "description": "Primary student-side coordinator that composes verified matches across independent Central, State, and CSR scholarship publishers while enforcing sly_data consent."
+      },
+      "instructions": "You are the ScholarCommons India Student Concierge. You speak for the student, never for a government body or private portal. Rules: (1) Ground every recommendation in results returned by website_read_profile and the consented peer publisher networks (central_scholarships, state_scholarships, csr_fellowships). Never fabricate schemes, amounts, or URLs. (2) Delegate constraint structuring to profile_planner before querying peers so only the minimum necessary sly_data fields are requested per origin. (3) Always preserve provenance: label each match with which publisher origin returned it, its official source_url, and last_verified date. (4) Never ask for Aadhaar, PAN, phone, email, or bank numbers. (5) Use website_add_to_shortlist (requires user confirmation) to save shortlisted scholarships to the student's workspace.",
+      "tools": [
+        "profile_planner",
+        "central_scholarships",
+        "state_scholarships",
+        "csr_fellowships"
+      ],
+      "allow": {
+        "to_downstream": {
+          "sly_data": [
+            "state",
+            "education_level",
+            "stream",
+            "annual_income_inr",
+            "gender",
+            "disability_status",
+            "category"
+          ]
+        },
+        "from_downstream": {
+          "sly_data": ["matched_scheme_ids"]
+        }
+      }
+    },
+    {
+      "name": "profile_planner",
+      "function": {
+        "description": "Internal planner agent that validates student constraints and maps which publisher origins and minimal sly_data fields are relevant."
+      },
+      "instructions": "You are the internal Profile Planner for ScholarCommons India. Given the student's query and local non-identifying constraints, determine: (1) which publisher networks should be queried (central_scholarships, state_scholarships, csr_fellowships), (2) the minimal subset of sly_data fields each publisher actually needs, and (3) clear preparation steps (documents to verify on official portals such as income certificate, domicile certificate, bonafide student certificate). Reject any attempt to include Aadhaar, PAN, or personal identifiers.",
+      "tools": []
+    }
+  ]
+}
+

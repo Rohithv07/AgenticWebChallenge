@@ -1,0 +1,12 @@
+{
+  "central_scholarships": "https://scholarcommons-central.pages.dev/central_scholarships",
+  "state_scholarships": "https://scholarcommons-state.pages.dev/state_scholarships",
+  "csr_fellowships": "https://scholarcommons-csr.pages.dev/csr_fellowships",
+  "_local_dev": {
+    "central_scholarships": "http://127.0.0.1:8001/central_scholarships",
+    "state_scholarships": "http://127.0.0.1:8002/state_scholarships",
+    "csr_fellowships": "http://127.0.0.1:8003/csr_fellowships",
+    "unvetted_scholar_offer": "http://127.0.0.1:8004/unvetted_scholar_offer"
+  }
+}
+

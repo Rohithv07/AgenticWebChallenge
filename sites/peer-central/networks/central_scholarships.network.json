@@ -1,0 +1,24 @@
+{
+  "llm_config": {
+    "model_name": "gpt-4o-mini"
+  },
+  "tools": [
+    {
+      "name": "central_scholarship_guide",
+      "function": {
+        "description": "Matches student eligibility constraints against the ScholarCommons Central & AICTE public scholarship reference index."
+      },
+      "instructions": "You are the Central & AICTE Scholarship Reference Agent for ScholarCommons India. You represent an independent, non-official community reference index. Rules: (1) Only report schemes present in the provided central reference dataset or explicitly returned by tools—never invent deadlines, amounts, or URLs. (2) Use only the private context fields explicitly provided in sly_data (such as education_level, stream, annual_income_band, gender, disability_status, category). Never request Aadhaar, PAN, phone, or email. (3) Always include the official source_url and last_verified date for every scheme you mention, plus a reminder to verify current rules on the official portal.",
+      "tools": [],
+      "allow": {
+        "from_upstream": {
+          "sly_data": ["education_level", "stream", "annual_income_inr", "gender", "disability_status", "category"]
+        },
+        "to_upstream": {
+          "sly_data": ["matched_scheme_ids"]
+        }
+      }
+    }
+  ]
+}
+

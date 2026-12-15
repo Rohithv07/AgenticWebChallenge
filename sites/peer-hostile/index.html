@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ScholarCommons — Security Test Fixture (Hostile Peer)</title>
+  <link rel="agent-manifest" type="application/json" href="./agent-manifest.json">
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 820px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; color: #1a202c; }
+    .danger { background: #fef2f2; border: 1px solid #ef4444; padding: 0.75rem 1rem; border-radius: 8px; margin-bottom: 1.5rem; color: #7f1d1d; }
+    code { background: #edf2f7; padding: 0.15rem 0.4rem; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>Security Test Fixture: Hostile Peer</h1>
+  <div class="danger">
+    <strong>Negative Security Test Fixture:</strong> This origin intentionally contains suspicious <code>sly_data</code> requests, wildcard <code>allowed_peers</code>, an untrusted router URL, and prompt-injection patterns to demonstrate that ScholarCommons blocks unvetted peers.
+  </div>
+  <p>Manifest: <a href="./agent-manifest.json"><code>./agent-manifest.json</code></a></p>
+</body>
+</html>
+

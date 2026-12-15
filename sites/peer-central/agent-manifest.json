@@ -1,0 +1,26 @@
+{
+  "manifest_version": "1.0",
+  "publisher": {
+    "name": "ScholarCommons Central & AICTE Reference Index",
+    "is_official": false,
+    "disclaimer": "Independent open-source reference index. Verify all rules on official portals."
+  },
+  "networks": [
+    {
+      "name": "central_scholarships",
+      "front_man": "central_scholarship_guide",
+      "hocon": "networks/central_scholarships.network.json",
+      "description": "Independent open reference index for Central & AICTE Indian student scholarship schemes with official portal links.",
+      "integrity": "sha256-ny8WngaqMMGLhkWb07YzfV8jHzOJ0J4rPPSP/DLPI80="
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "publisher_funded": false
+  },
+  "peer_policy": {
+    "mode": "closed",
+    "note": "Read-only public scholarship reference publisher; does not invoke downstream peers."
+  },
+  "allowed_peers": []
+}

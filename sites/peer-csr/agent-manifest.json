@@ -1,0 +1,26 @@
+{
+  "manifest_version": "1.0",
+  "publisher": {
+    "name": "ScholarCommons Open CSR & Foundation Fellowships Index",
+    "is_official": false,
+    "disclaimer": "Independent open-source reference index. Verify all rules on each foundation's official portal."
+  },
+  "networks": [
+    {
+      "name": "csr_fellowships",
+      "front_man": "csr_fellowship_guide",
+      "hocon": "networks/csr_fellowships.network.json",
+      "description": "Independent open reference index for Indian CSR and philanthropic foundation scholarships.",
+      "integrity": "sha256-7OODecBWhE2Jqs3v3TdR08TR29PTfvxz0jMNN/GiE8E="
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "publisher_funded": false
+  },
+  "peer_policy": {
+    "mode": "closed",
+    "note": "Read-only public CSR scholarship reference publisher."
+  },
+  "allowed_peers": []
+}

@@ -1,0 +1,33 @@
+{
+  "manifest_version": "1.0",
+  "publisher": {
+    "name": "ScholarCommons India — Student Concierge (Caller)",
+    "is_official": false,
+    "disclaimer": "Independent open-source student concierge. Keeps student profile strictly in browser sly_data and links out to official portals for verification and application."
+  },
+  "networks": [
+    {
+      "name": "scholar_concierge",
+      "front_man": "scholar_concierge_coordinator",
+      "hocon": "networks/scholar_concierge.network.json",
+      "description": "User-owned browser concierge that matches student constraints across independent Central, State, and CSR scholarship publisher origins with per-origin Consent Cards and Privacy Ledger.",
+      "integrity": "sha256-/mfjgby9B6QvDZ3Qm2l+NsOAc9tn9RDGMjrFF+6eRSs="
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "publisher_funded": false
+  },
+  "peer_policy": {
+    "mode": "closed",
+    "note": "Only explicitly approved publisher origins may be queried, each gated by a user Consent Card and Pin & Diff verification."
+  },
+  "allowed_peers": [
+    "https://scholarcommons-central.pages.dev",
+    "https://scholarcommons-state.pages.dev",
+    "https://scholarcommons-csr.pages.dev",
+    "http://127.0.0.1:8001",
+    "http://127.0.0.1:8002",
+    "http://127.0.0.1:8003"
+  ]
+}

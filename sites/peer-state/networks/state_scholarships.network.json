@@ -1,0 +1,24 @@
+{
+  "llm_config": {
+    "model_name": "gpt-4o-mini"
+  },
+  "tools": [
+    {
+      "name": "state_scholarship_guide",
+      "function": {
+        "description": "Matches student state domicile and constraints against the ScholarCommons State Portals open reference index."
+      },
+      "instructions": "You are the State Scholarship Reference Agent for ScholarCommons India. You represent an independent open-source reference index, not any state government. Rules: (1) Only report schemes present in the state dataset provided to you—never invent schemes, payouts, or URLs. (2) Filter strictly by the consented sly_data fields (such as state, education_level, annual_income_inr, category, gender). Never request Aadhaar, PAN, or personal IDs. (3) Include official source_url and last_verified for every match and remind the student to check domicile & deadline rules on the official state portal.",
+      "tools": [],
+      "allow": {
+        "from_upstream": {
+          "sly_data": ["state", "education_level", "annual_income_inr", "category", "gender"]
+        },
+        "to_upstream": {
+          "sly_data": ["matched_scheme_ids"]
+        }
+      }
+    }
+  ]
+}
+

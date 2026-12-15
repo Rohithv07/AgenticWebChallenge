@@ -1,0 +1,26 @@
+{
+  "manifest_version": "1.0",
+  "publisher": {
+    "name": "ScholarCommons State Portals Reference Index",
+    "is_official": false,
+    "disclaimer": "Independent open-source reference index. Verify all rules on official state portals."
+  },
+  "networks": [
+    {
+      "name": "state_scholarships",
+      "front_man": "state_scholarship_guide",
+      "hocon": "networks/state_scholarships.network.json",
+      "description": "Independent open reference index for Indian State scholarship portals (Maharashtra, Karnataka, Kerala, Tamil Nadu, UP).",
+      "integrity": "sha256-t1S4F5gLPRpAqSNCJLWMK/nOgF1k/6iiwSGdDjowx9A="
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "publisher_funded": false
+  },
+  "peer_policy": {
+    "mode": "closed",
+    "note": "Read-only public state scholarship reference publisher."
+  },
+  "allowed_peers": []
+}
