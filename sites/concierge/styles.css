@@ -272,6 +272,16 @@ label.field input:focus,
 
 .btn-sm { padding: 0.38rem 0.72rem; font-size: 0.79rem; border-radius: 8px; }
 
+.inspector-only { display: none !important; }
+body.inspector-on .inspector-only { display: block !important; }
+body.inspector-on .peer-item.inspector-only { display: flex !important; }
+body.inspector-on .chip-btn.inspector-only { display: inline-flex !important; }
+body.inspector-on #toggle-inspector {
+  background: #0f172a;
+  color: #fff;
+  border-color: #0f172a;
+}
+
 .spinner {
   width: 14px;
   height: 14px;

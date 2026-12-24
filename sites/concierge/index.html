@@ -25,8 +25,9 @@
       </div>
 
       <div class="header-actions">
-        <span class="status-chip"><span class="pulse-dot"></span> Web Worker Sandbox</span>
-        <a class="btn btn-sm" href="./agent-manifest.json" target="_blank" rel="noopener">Manifest JSON</a>
+        <span class="status-chip"><span class="pulse-dot"></span> Browser Private</span>
+        <button class="btn btn-sm" id="toggle-inspector" type="button" aria-pressed="false">Inspector Mode: Off</button>
+        <a class="btn btn-sm inspector-only" href="./agent-manifest.json" target="_blank" rel="noopener">Manifest JSON</a>
         <button class="btn btn-sm" id="open-settings" type="button">LLM &amp; Otari Settings</button>
       </div>
     </div>
@@ -114,21 +115,21 @@
 
         <hr style="border:none;border-top:1px solid #e2e8f0;margin:0.85rem 0;">
 
-        <h3>2. Publisher Origins to Query</h3>
+        <h3>2. Scholarship Sources</h3>
         <div class="peer-list">
-          <label class="peer-item"><input type="checkbox" id="peer-central" checked> Central &amp; AICTE Index</label>
-          <label class="peer-item"><input type="checkbox" id="peer-state" checked> State Portal Index</label>
+          <label class="peer-item"><input type="checkbox" id="peer-central" checked> Central &amp; AICTE Schemes</label>
+          <label class="peer-item"><input type="checkbox" id="peer-state" checked> State Scholarship Portals</label>
           <label class="peer-item"><input type="checkbox" id="peer-csr" checked> Open CSR &amp; Foundations</label>
-          <label class="peer-item hostile"><input type="checkbox" id="peer-hostile"> Include Hostile Test Peer (Security Demo)</label>
+          <label class="peer-item hostile inspector-only"><input type="checkbox" id="peer-hostile"> Include Hostile Test Peer (Security Demo)</label>
         </div>
 
-        <button class="btn btn-sm" id="simulate-pin-diff" type="button" style="width:100%;margin-top:0.35rem;">
+        <button class="btn btn-sm inspector-only" id="simulate-pin-diff" type="button" style="width:100%;margin-top:0.35rem;">
           Simulate Peer Change (Pin &amp; Diff Demo)
         </button>
       </aside>
 
       <main style="display:flex;flex-direction:column;gap:1.05rem;">
-        <section class="card">
+        <section class="card inspector-only">
           <h3 style="margin-bottom:0.2rem;">Live Cross-Origin Agent Mesh</h3>
           <p class="meta" style="margin:0 0 0.35rem 0;">Each origin runs inside an isolated Web Worker only after SRI verification &amp; your Consent Card.</p>
           <div id="mesh-graph" class="mesh-graph">
@@ -156,19 +157,19 @@
         </section>
 
         <section class="card">
-          <h2>3. Ask ScholarCommons Concierge</h2>
+          <h2>3. Find Matching Scholarships</h2>
           <div class="prompt-row">
             <input id="query-input" type="text" value="Find UG engineering scholarships I may qualify for and keep my profile private." aria-label="Scholarship query">
             <button class="btn btn-primary" id="run-search" type="button">
               <span class="spinner" aria-hidden="true"></span>
-              <span class="btn-label">Run Agent Network</span>
+              <span class="btn-label">Find Scholarships</span>
             </button>
           </div>
 
           <div class="quick-chips">
             <button type="button" class="chip-btn" data-preset="ug-kerala">UG Engineering · Kerala</button>
             <button type="button" class="chip-btn" data-preset="stem-girls">Girl Students in STEM</button>
-            <button type="button" class="chip-btn" data-preset="hostile-demo">Test Hostile Peer Defense</button>
+            <button type="button" class="chip-btn inspector-only" data-preset="hostile-demo">Test Hostile Peer Defense</button>
           </div>
 
           <div id="pipeline-bar" class="pipeline-bar" role="status" aria-live="polite">
@@ -176,7 +177,7 @@
             <span id="pipeline-text">Initializing...</span>
           </div>
 
-          <div id="synthesis-output" class="summary-box">Ready. Click "Run Agent Network" to fetch peer manifests, inspect Consent Cards, and execute matches inside an isolated Web Worker.</div>
+          <div id="synthesis-output" class="summary-box">Set your preferences on the left and click "Find Scholarships". You will review and approve what gets shared with each source before any search runs.</div>
 
           <h3>Potential Matches (Verify Criteria on Official Portals)</h3>
           <div id="results-grid" class="results-grid"></div>
@@ -197,7 +198,7 @@
           <div id="shortlist-box" style="margin-top:0.5rem;"></div>
         </section>
 
-        <section class="card">
+        <section class="card inspector-only">
           <h3>Runtime X-Ray Trace (Web Worker + Consent + SRI)</h3>
           <div id="trace-log" class="trace-log"></div>
         </section>

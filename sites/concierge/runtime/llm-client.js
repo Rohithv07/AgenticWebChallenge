@@ -150,18 +150,17 @@ export async function orchestrateWithLlm({
 export function buildDeterministicSummary(query, peerResults, blockedPeers) {
   const totalMatches = peerResults.reduce((acc, p) => acc + p.matches.length, 0);
   const lines = [
-    `Query: "${query || 'Find matching scholarships'}"`,
-    `Found ${totalMatches} potential match(es) across ${peerResults.length} consented publisher origin(s).`
+    `Found ${totalMatches} potential scholarship match(es) across ${peerResults.length} approved source(s) for "${query || 'your profile'}".`
   ];
   for (const peer of peerResults) {
-    lines.push(`\n• ${peer.publisher} (${peer.peerOrigin}): ${peer.matches.length} potential match(es)`);
+    lines.push(`\n• ${peer.publisher}: ${peer.matches.length} potential match(es)`);
     for (const m of peer.matches) {
-      lines.push(`  - ${m.name} [Official: ${m.source_url} | Last verified: ${m.last_verified}]`);
+      lines.push(`  - ${m.name} (Last verified: ${m.last_verified})`);
     }
   }
   if (blockedPeers.length > 0) {
-    lines.push(`\nSecurity Guard: Blocked/rejected ${blockedPeers.length} unvetted peer(s): ${blockedPeers.map((b) => b.origin).join(', ')}.`);
+    lines.push(`\nPrivacy Notice: ${blockedPeers.length} unvetted or unapproved source(s) were blocked and received none of your profile.`);
   }
-  lines.push('\nNote: Informational aid only — always verify current deadlines and apply on the official portal.');
+  lines.push('\nUse the cards below to compare eligibility details and open each official portal directly to verify & apply.');
   return lines.join('\n');
 }

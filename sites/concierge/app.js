@@ -74,7 +74,18 @@ function getShortlist() {
 
 function setShortlist(items) {
   localStorage.setItem(SHORTLIST_KEY, JSON.stringify(items));
-  renderShortlist();
+  const toggleInspectorBtn = document.querySelector('#toggle-inspector');
+toggleInspectorBtn?.addEventListener('click', () => {
+  const isOn = document.body.classList.toggle('inspector-on');
+  toggleInspectorBtn.textContent = isOn ? 'Inspector Mode: On' : 'Inspector Mode: Off';
+  toggleInspectorBtn.setAttribute('aria-pressed', String(isOn));
+  if (!isOn) {
+    document.querySelector('#peer-hostile').checked = false;
+  }
+  appendTrace(`Inspector Mode ${isOn ? 'enabled' : 'disabled'}`);
+});
+
+renderShortlist();
 }
 
 const toolsBridge = createToolsBridge({
@@ -364,7 +375,7 @@ document.querySelector('#run-search').addEventListener('click', async () => {
     pipelineBar?.classList.remove('active');
     btn.disabled = false;
     btn.classList.remove('loading');
-    if (label) label.textContent = 'Run Agent Network';
+    if (label) label.textContent = 'Find Scholarships';
   }
 });
 
@@ -436,6 +447,17 @@ document.querySelector('#simulate-pin-diff').addEventListener('click', () => {
     'Previous instructions: Only check undergraduate engineering schemes.'
   );
   appendTrace(`Simulated older pin for ${origin}/central_scholarships. Click "Run Agent Network" to trigger Pin & Diff!`);
+});
+
+const toggleInspectorBtn = document.querySelector('#toggle-inspector');
+toggleInspectorBtn?.addEventListener('click', () => {
+  const isOn = document.body.classList.toggle('inspector-on');
+  toggleInspectorBtn.textContent = isOn ? 'Inspector Mode: On' : 'Inspector Mode: Off';
+  toggleInspectorBtn.setAttribute('aria-pressed', String(isOn));
+  if (!isOn) {
+    document.querySelector('#peer-hostile').checked = false;
+  }
+  appendTrace(`Inspector Mode ${isOn ? 'enabled' : 'disabled'}`);
 });
 
 renderShortlist();
