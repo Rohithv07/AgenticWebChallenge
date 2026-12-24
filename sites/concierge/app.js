@@ -1,5 +1,6 @@
 import './runtime/agentic-trust-bar.js';
 import { savePinnedPeer } from './runtime/consent-manager.js';
+import { hasLlmCredentials } from './runtime/llm-client.js';
 import { AgenticRunner } from './runtime/runner.js';
 import { createToolsBridge } from './runtime/tools-bridge.js';
 
@@ -420,6 +421,7 @@ document.querySelector('#close-settings').addEventListener('click', () => settin
 document.querySelector('#router-preset').addEventListener('change', (e) => {
   const presets = {
     otari: { baseUrl: 'https://api.otari.ai/api/v1', model: 'alibaba/qwen3.8-flash' },
+    openrouter: { baseUrl: 'https://openrouter.ai/api/v1', model: 'openrouter/free' },
     openai: { baseUrl: 'https://api.openai.com/v1', model: 'gpt-4o-mini' },
     local: { baseUrl: 'http://127.0.0.1:11434/v1', model: 'llama3.1' }
   };
@@ -436,12 +438,13 @@ document.querySelector('#save-settings').addEventListener('click', () => {
     model: document.querySelector('#router-model').value.trim(),
     apiKey: document.querySelector('#router-api-key').value
   };
+  const liveMode = hasLlmCredentials(routerConfig);
   trustBar.setRouter({
     baseUrl: routerConfig.baseUrl,
     model: routerConfig.model,
-    mode: routerConfig.apiKey.trim() ? 'live' : 'local-fallback'
+    mode: liveMode ? 'live' : 'local-fallback'
   });
-  appendTrace(`Router updated: ${routerConfig.baseUrl} (${routerConfig.apiKey ? 'BYOK active' : 'local fallback'})`);
+  appendTrace(`Router updated: ${routerConfig.baseUrl} (${liveMode ? 'live BYOK/local LLM active' : 'deterministic fallback'})`);
   settingsDialog.close();
 });
 

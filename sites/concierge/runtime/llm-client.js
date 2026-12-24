@@ -3,6 +3,14 @@
  * and BYOK endpoints, including multi-turn tool calling (website_read_profile, query_peer_network, render_cruse)
  * and a transparent deterministic local fallback when no API key is set.
  */
+export function isLocalEndpoint(baseUrl = '') {
+  return /^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?(\/|$)/i.test(baseUrl.trim());
+}
+
+export function hasLlmCredentials(routerConfig) {
+  return Boolean(routerConfig?.apiKey?.trim()) || isLocalEndpoint(routerConfig?.baseUrl);
+}
+
 export async function orchestrateWithLlm({
   routerConfig,
   query,
@@ -11,7 +19,7 @@ export async function orchestrateWithLlm({
   onTrace
 }) {
   const { baseUrl, apiKey, model } = routerConfig;
-  if (!apiKey || !apiKey.trim()) {
+  if (!hasLlmCredentials(routerConfig)) {
     return null;
   }
 
@@ -83,12 +91,13 @@ export async function orchestrateWithLlm({
 
   const MAX_TURNS = 6;
   for (let turn = 0; turn < MAX_TURNS; turn++) {
+    const headers = { 'Content-Type': 'application/json' };
+    if (apiKey?.trim()) {
+      headers.Authorization = `Bearer ${apiKey.trim()}`;
+    }
     const response = await fetch(endpoint, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${apiKey.trim()}`
-      },
+      headers,
       body: JSON.stringify({
         model: model || 'alibaba/qwen3.8-flash',
         temperature: 0.2,

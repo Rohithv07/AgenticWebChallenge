@@ -5,7 +5,7 @@ import {
   inspectPeerSecurity,
   savePinnedPeer
 } from './consent-manager.js';
-import { buildDeterministicSummary, orchestrateWithLlm } from './llm-client.js';
+import { buildDeterministicSummary, hasLlmCredentials, orchestrateWithLlm } from './llm-client.js';
 import { filterSlyData } from './sly-data-filter.js';
 
 /**
@@ -70,10 +70,11 @@ export class AgenticRunner {
   async runSearch({ query, profile, peerSelection, routerConfig }) {
     if (!this.manifest) await this.init();
 
+    const liveMode = hasLlmCredentials(routerConfig);
     this.trustBar.setRouter({
       baseUrl: routerConfig.baseUrl,
       model: routerConfig.model,
-      mode: routerConfig.apiKey?.trim() ? 'live' : 'local-fallback'
+      mode: liveMode ? 'live' : 'local-fallback'
     });
 
     this.onStage('manifest', 'Resolving peer manifests & SRI digests...');
@@ -101,7 +102,7 @@ export class AgenticRunner {
     };
 
     let synthesis = null;
-    if (routerConfig.apiKey?.trim() && targets.length > 0) {
+    if (hasLlmCredentials(routerConfig) && targets.length > 0) {
       this.onStage('synthesis', 'Running LLM coordinator tool loop...');
       try {
         synthesis = await orchestrateWithLlm({

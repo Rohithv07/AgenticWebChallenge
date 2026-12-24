@@ -208,12 +208,13 @@
 
   <dialog id="settings-dialog">
     <h3 style="margin-top:0;">LLM Router &amp; BYOK Settings</h3>
-    <p class="meta">Keys remain in your browser session only. Leave API key blank to test the full cross-origin Consent &amp; Web Worker pipeline with deterministic local synthesis.</p>
+    <p class="meta">Keys remain in your browser session only. For a free ($0) LLM, choose <strong>OpenRouter Free Tier</strong> (with a free key from openrouter.ai) or <strong>Local Ollama</strong> (no key needed), or leave blank for built-in deterministic matching.</p>
     <label class="field">Provider Preset
       <select id="router-preset">
         <option value="otari" selected>Mozilla Otari (https://api.otari.ai/api/v1)</option>
+        <option value="openrouter">OpenRouter Free Tier (https://openrouter.ai/api/v1)</option>
         <option value="openai">OpenAI (https://api.openai.com/v1)</option>
-        <option value="local">Local OpenAI-Compat (http://127.0.0.1:11434/v1)</option>
+        <option value="local">Local Ollama (http://127.0.0.1:11434/v1 — No Key)</option>
       </select>
     </label>
     <label class="field">Base URL
