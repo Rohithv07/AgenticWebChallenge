@@ -12,6 +12,8 @@ const shortlistCount = document.querySelector('#shortlist-count');
 const comparisonBox = document.querySelector('#comparison-box');
 const checklistBox = document.querySelector('#checklist-box');
 const meshGraph = document.querySelector('#mesh-graph');
+const pipelineBar = document.querySelector('#pipeline-bar');
+const pipelineText = document.querySelector('#pipeline-text');
 const settingsDialog = document.querySelector('#settings-dialog');
 
 const SHORTLIST_KEY = 'scholarcommons_shortlist_v1';
@@ -19,14 +21,34 @@ const CHECKLIST_KEY = 'scholarcommons_docs_checklist_v1';
 
 let routerConfig = {
   baseUrl: 'https://api.otari.ai/api/v1',
-  model: 'gpt-4o-mini',
+  model: 'alibaba/qwen3.8-flash',
   apiKey: ''
 };
 
 function appendTrace(message) {
   const line = document.createElement('div');
+  const lower = message.toLowerCase();
+  let kind = '';
+  if (lower.includes('executed') || lower.includes('verified') || lower.includes('saved')) kind = 'ok';
+  else if (lower.includes('unreachable') || lower.includes('simulated') || lower.includes('fell back')) kind = 'warn';
+  else if (lower.includes('blocked') || lower.includes('error') || lower.includes('failed')) kind = 'err';
+  line.className = `trace-entry ${kind}`;
   line.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
   traceLog.prepend(line);
+}
+
+function renderSkeletonCards(count = 3) {
+  resultsGrid.replaceChildren();
+  for (let i = 0; i < count; i++) {
+    const skel = document.createElement('div');
+    skel.className = 'skeleton-card';
+    for (const w of ['w-40', 'w-80', 'w-95', 'w-60']) {
+      const bar = document.createElement('div');
+      bar.className = `skeleton-line ${w}`;
+      skel.appendChild(bar);
+    }
+    resultsGrid.appendChild(skel);
+  }
 }
 
 function readProfile() {
@@ -66,12 +88,28 @@ const toolsBridge = createToolsBridge({
 const runner = new AgenticRunner({
   trustBar,
   onTrace: appendTrace,
+  onStage: (stage, label) => {
+    if (!pipelineBar || !pipelineText) return;
+    if (stage === 'done') {
+      pipelineBar.classList.remove('active');
+    } else {
+      pipelineBar.classList.add('active');
+      pipelineText.textContent = label;
+    }
+  },
   onPeerState: (peerKey, statusText) => {
-    const node = meshGraph?.querySelector(`[data-peer="${peerKey}"] .mesh-status`);
-    if (!node) return;
-    node.textContent = statusText;
+    const card = meshGraph?.querySelector(`[data-peer="${peerKey}"]`);
+    const badge = card?.querySelector('.mesh-status');
+    if (!card || !badge) return;
+    badge.textContent = statusText;
     const base = statusText.split(' ')[0];
-    node.className = `mesh-status ${base}`;
+    badge.className = `mesh-status ${base}`;
+    card.className = `mesh-node ${
+      base === 'executed' ? 'is-executed'
+      : base === 'blocked' ? 'is-blocked'
+      : base === 'unreachable' ? 'is-unreachable'
+      : 'is-active'
+    }`;
   },
   onWidget: (widget) => {
     appendTrace(`render_cruse -> ${widget.widget_type}`);
@@ -297,8 +335,12 @@ function renderShortlist() {
 
 document.querySelector('#run-search').addEventListener('click', async () => {
   const btn = document.querySelector('#run-search');
+  const label = btn.querySelector('.btn-label');
   btn.disabled = true;
-  synthesisBox.textContent = 'Running concierge coordinator and requesting peer consent...';
+  btn.classList.add('loading');
+  if (label) label.textContent = 'Querying Peers...';
+  renderSkeletonCards(3);
+  synthesisBox.textContent = 'Running concierge coordinator and requesting per-origin Consent Cards...';
 
   try {
     const { peerResults, synthesis } = await runner.runSearch({
@@ -316,10 +358,38 @@ document.querySelector('#run-search').addEventListener('click', async () => {
     renderResults(peerResults);
   } catch (err) {
     synthesisBox.textContent = `Error: ${err.message}`;
+    resultsGrid.replaceChildren();
     appendTrace(`Run error: ${err.message}`);
   } finally {
+    pipelineBar?.classList.remove('active');
     btn.disabled = false;
+    btn.classList.remove('loading');
+    if (label) label.textContent = 'Run Agent Network';
   }
+});
+
+document.querySelectorAll('.chip-btn').forEach((chip) => {
+  chip.addEventListener('click', () => {
+    const preset = chip.dataset.preset;
+    if (preset === 'ug-kerala') {
+      document.querySelector('#profile-state').value = 'kerala';
+      document.querySelector('#profile-level').value = 'undergraduate';
+      document.querySelector('#profile-stream').value = 'engineering';
+      document.querySelector('#peer-hostile').checked = false;
+      document.querySelector('#query-input').value = 'Find UG engineering scholarships for a student from Kerala and preserve privacy.';
+    } else if (preset === 'stem-girls') {
+      document.querySelector('#profile-level').value = 'undergraduate';
+      document.querySelector('#profile-stream').value = 'engineering';
+      document.querySelector('#profile-gender').value = 'female';
+      document.querySelector('#peer-hostile').checked = false;
+      document.querySelector('#query-input').value = 'Find AICTE and CSR STEM scholarships for girl students.';
+    } else if (preset === 'hostile-demo') {
+      document.querySelector('#peer-hostile').checked = true;
+      document.querySelector('#query-input').value = 'Test cross-origin Consent Cards and verify unvetted hostile peers are blocked.';
+    }
+    renderChecklist(readProfile());
+    appendTrace(`Applied quick preset: ${preset}`);
+  });
 });
 
 document.querySelector('#export-shortlist').addEventListener('click', () => {
@@ -331,7 +401,7 @@ document.querySelector('#close-settings').addEventListener('click', () => settin
 
 document.querySelector('#router-preset').addEventListener('change', (e) => {
   const presets = {
-    otari: { baseUrl: 'https://api.otari.ai/api/v1', model: 'gpt-4o-mini' },
+    otari: { baseUrl: 'https://api.otari.ai/api/v1', model: 'alibaba/qwen3.8-flash' },
     openai: { baseUrl: 'https://api.openai.com/v1', model: 'gpt-4o-mini' },
     local: { baseUrl: 'http://127.0.0.1:11434/v1', model: 'llama3.1' }
   };

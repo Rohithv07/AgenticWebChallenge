@@ -17,11 +17,12 @@ import { filterSlyData } from './sly-data-filter.js';
  * - Supports multi-turn OpenAI/Mozilla Otari tool calling with deterministic fallback
  */
 export class AgenticRunner {
-  constructor({ trustBar, onTrace, onPeerState, onWidget }) {
+  constructor({ trustBar, onTrace, onPeerState, onWidget, onStage }) {
     this.trustBar = trustBar;
     this.onTrace = onTrace || (() => {});
     this.onPeerState = onPeerState || (() => {});
     this.onWidget = onWidget || (() => {});
+    this.onStage = onStage || (() => {});
     this.manifest = null;
     this.links = null;
     this.network = null;
@@ -75,6 +76,7 @@ export class AgenticRunner {
       mode: routerConfig.apiKey?.trim() ? 'live' : 'local-fallback'
     });
 
+    this.onStage('manifest', 'Resolving peer manifests & SRI digests...');
     const callerAllow = this.network.tools?.[0]?.allow?.to_downstream?.sly_data || [];
     const targets = this.resolvePeerTargets(peerSelection);
     for (const t of targets) this.onPeerState(t.key, 'pending');
@@ -100,6 +102,7 @@ export class AgenticRunner {
 
     let synthesis = null;
     if (routerConfig.apiKey?.trim() && targets.length > 0) {
+      this.onStage('synthesis', 'Running LLM coordinator tool loop...');
       try {
         synthesis = await orchestrateWithLlm({
           routerConfig,
@@ -132,6 +135,7 @@ export class AgenticRunner {
       for (const target of targets) {
         await invokeTarget(target);
       }
+      this.onStage('synthesis', 'Synthesizing provenance & checklists...');
       this.onWidget({ widget_type: 'comparison_table', title: 'Side-by-Side Comparison' });
       this.onWidget({ widget_type: 'document_checklist', title: 'Document Readiness Checklist' });
       synthesis = {
@@ -142,6 +146,7 @@ export class AgenticRunner {
       };
     }
 
+    this.onStage('done', 'Completed');
     this.onTrace(`Run complete (${synthesis.mode}${synthesis.latencyMs ? `, ${synthesis.latencyMs}ms` : ''}).`);
     return { peerResults, blockedPeers, synthesis };
   }
@@ -195,6 +200,7 @@ export class AgenticRunner {
         forbidden: ['aadhaar', 'aadhaar_number', 'pan', 'pan_number', 'api_key', 'raw_profile'].includes(key)
       }));
 
+      this.onStage('consent', `Requesting Consent Card for ${origin}...`);
       const consent = await this.trustBar.requestConsent({
         origin,
         networkName: requestedNetwork,
@@ -231,6 +237,7 @@ export class AgenticRunner {
         // Optional static dataset.
       }
 
+      this.onStage('worker', `Executing ${requestedNetwork} in Web Worker...`);
       const workerResult = await this._runInWorker({
         peerOrigin: origin,
         networkName: requestedNetwork,
@@ -252,15 +259,17 @@ export class AgenticRunner {
 
       return { executed: true, result: workerResult };
     } catch (err) {
+      const isNetworkFailure = err instanceof TypeError || /HTTP \d+/.test(err.message);
+      const ledgerStatus = isNetworkFailure ? 'unreachable' : 'blocked';
       this.trustBar.recordCall({
         origin,
         networkName: requestedNetwork,
         sharedFields: [],
-        status: 'blocked',
+        status: ledgerStatus,
         sha256: null
       });
-      this.onPeerState(target.key, 'blocked');
-      this.onTrace(`Failed/blocked ${origin}/${requestedNetwork}: ${err.message}`);
+      this.onPeerState(target.key, ledgerStatus);
+      this.onTrace(`${ledgerStatus.toUpperCase()} ${origin}/${requestedNetwork}: ${err.message}`);
       return { executed: false, origin, networkName: requestedNetwork, reason: err.message };
     }
   }

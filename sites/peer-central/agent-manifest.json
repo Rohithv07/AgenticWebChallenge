@@ -11,7 +11,7 @@
       "front_man": "central_scholarship_guide",
       "hocon": "networks/central_scholarships.network.json",
       "description": "Independent open reference index for Central & AICTE Indian student scholarship schemes with official portal links.",
-      "integrity": "sha256-ny8WngaqMMGLhkWb07YzfV8jHzOJ0J4rPPSP/DLPI80="
+      "integrity": "sha256-Q9g+xnp1u3bf+d0ZwkVOL3AyiYxQkQSGg+bVdXkp+rI="
     }
   ],
   "llm_router": {

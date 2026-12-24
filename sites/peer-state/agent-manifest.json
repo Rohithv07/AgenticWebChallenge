@@ -11,7 +11,7 @@
       "front_man": "state_scholarship_guide",
       "hocon": "networks/state_scholarships.network.json",
       "description": "Independent open reference index for Indian State scholarship portals (Maharashtra, Karnataka, Kerala, Tamil Nadu, UP).",
-      "integrity": "sha256-t1S4F5gLPRpAqSNCJLWMK/nOgF1k/6iiwSGdDjowx9A="
+      "integrity": "sha256-6bEDAbvCU+XsEl/v1UMViob9MArMQ2tpDuEtjgr7CKE="
     }
   ],
   "llm_router": {

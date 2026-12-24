@@ -11,7 +11,7 @@
       "front_man": "csr_fellowship_guide",
       "hocon": "networks/csr_fellowships.network.json",
       "description": "Independent open reference index for Indian CSR and philanthropic foundation scholarships.",
-      "integrity": "sha256-7OODecBWhE2Jqs3v3TdR08TR29PTfvxz0jMNN/GiE8E="
+      "integrity": "sha256-QnwfWu+7uEubCnT/87jeXiK13bXoVwb/Qc0i8Grd8RA="
     }
   ],
   "llm_router": {

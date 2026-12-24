@@ -90,7 +90,7 @@ export async function orchestrateWithLlm({
         Authorization: `Bearer ${apiKey.trim()}`
       },
       body: JSON.stringify({
-        model: model || 'gpt-4o-mini',
+        model: model || 'alibaba/qwen3.8-flash',
         temperature: 0.2,
         messages,
         tools,
@@ -140,7 +140,7 @@ export async function orchestrateWithLlm({
 
   return {
     mode: 'live',
-    model: model || 'gpt-4o-mini',
+    model: model || 'alibaba/qwen3.8-flash',
     latencyMs: Math.round(performance.now() - started),
     tokens: totalTokens || null,
     text: 'Completed tool-calling orchestration across consented peers. Inspect the potential matches and widgets below.'

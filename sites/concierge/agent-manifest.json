@@ -11,7 +11,7 @@
       "front_man": "scholar_concierge_coordinator",
       "hocon": "networks/scholar_concierge.network.json",
       "description": "User-owned browser concierge that matches student constraints across independent Central, State, and CSR scholarship publisher origins with per-origin Consent Cards and Privacy Ledger.",
-      "integrity": "sha256-/mfjgby9B6QvDZ3Qm2l+NsOAc9tn9RDGMjrFF+6eRSs="
+      "integrity": "sha256-x+shBXOcAvJBv7Vdi06pZSyQabFjpSb5Z1nrEREuKco="
     }
   ],
   "llm_router": {
