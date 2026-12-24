@@ -8,7 +8,12 @@ import { createToolsBridge } from './runtime/tools-bridge.js';
 const trustBar = document.querySelector('#trust-bar');
 const traceLog = document.querySelector('#trace-log');
 const resultsGrid = document.querySelector('#results-grid');
+const resultsCount = document.querySelector('#results-count');
+const resultsSummary = document.querySelector('#results-summary');
+const aiNotesPanel = document.querySelector('#ai-notes-panel');
+const aiNotesTitle = document.querySelector('#ai-notes-title');
 const synthesisBox = document.querySelector('#synthesis-output');
+const errorBanner = document.querySelector('#error-banner');
 const shortlistBox = document.querySelector('#shortlist-box');
 const shortlistCount = document.querySelector('#shortlist-count');
 const comparisonBox = document.querySelector('#comparison-box');
@@ -359,11 +364,14 @@ document.querySelector('#run-search').addEventListener('click', async () => {
   btn.disabled = true;
   btn.classList.add('loading');
   if (label) label.textContent = 'Querying Peers...';
+  errorBanner.hidden = true;
+  aiNotesPanel.hidden = true;
+  resultsCount.hidden = true;
+  resultsSummary.textContent = 'Checking approved sources...';
   renderSkeletonCards(3);
-  synthesisBox.textContent = 'Running concierge coordinator and requesting per-origin Consent Cards...';
 
   try {
-    const { peerResults, synthesis } = await runner.runSearch({
+    const { peerResults, blockedPeers, synthesis } = await runner.runSearch({
       query: document.querySelector('#query-input').value,
       profile: readProfile(),
       peerSelection: {
@@ -374,10 +382,26 @@ document.querySelector('#run-search').addEventListener('click', async () => {
       },
       routerConfig
     });
-    renderMarkdownSafe(synthesisBox, synthesis.text);
+
+    const totalMatches = peerResults.reduce((sum, p) => sum + p.matches.length, 0);
+    resultsCount.textContent = String(totalMatches);
+    resultsCount.hidden = false;
+    resultsSummary.textContent = blockedPeers.length > 0
+      ? `${peerResults.length} approved source(s) · ${blockedPeers.length} unvetted blocked`
+      : `From ${peerResults.length} approved source(s) · Verify on official portals`;
+
+    if (synthesis.mode === 'live' && synthesis.text?.trim()) {
+      aiNotesTitle.textContent = `AI Concierge Notes (${synthesis.model})`;
+      renderMarkdownSafe(synthesisBox, synthesis.text);
+      aiNotesPanel.open = true;
+      aiNotesPanel.hidden = false;
+    }
+
     renderResults(peerResults);
   } catch (err) {
-    synthesisBox.textContent = `Error: ${err.message}`;
+    errorBanner.textContent = `Error: ${err.message}`;
+    errorBanner.hidden = false;
+    resultsSummary.textContent = '';
     resultsGrid.replaceChildren();
     appendTrace(`Run error: ${err.message}`);
   } finally {

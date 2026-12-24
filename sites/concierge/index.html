@@ -177,10 +177,21 @@
             <span id="pipeline-text">Initializing...</span>
           </div>
 
-          <div id="synthesis-output" class="summary-box">Set your preferences on the left and click "Find Scholarships". You will review and approve what gets shared with each source before any search runs.</div>
+          <div id="error-banner" class="error-banner" hidden></div>
 
-          <h3>Potential Matches (Verify Criteria on Official Portals)</h3>
-          <div id="results-grid" class="results-grid"></div>
+          <div class="results-header">
+            <h3 style="margin:0;">Potential Matches <span id="results-count" class="count-pill" hidden></span></h3>
+            <span id="results-summary" class="meta"></span>
+          </div>
+
+          <details id="ai-notes-panel" class="ai-notes" hidden>
+            <summary id="ai-notes-title">AI Concierge Notes</summary>
+            <div id="synthesis-output" class="summary-box"></div>
+          </details>
+
+          <div id="results-grid" class="results-grid">
+            <p class="meta" style="margin:0;">Set your preferences on the left and click <strong>Find Scholarships</strong> to review source permissions and see matching schemes here.</p>
+          </div>
         </section>
 
         <section class="card" id="widgets-section">

@@ -359,6 +359,58 @@ body.inspector-on #toggle-inspector {
   flex-shrink: 0;
 }
 
+.results-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.count-pill {
+  display: inline-block;
+  margin-left: 0.35rem;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.ai-notes {
+  border: 1px solid rgba(37, 99, 235, 0.22);
+  background: #f8fafc;
+  border-radius: 12px;
+  margin-bottom: 0.85rem;
+  padding: 0.55rem 0.85rem;
+}
+
+.ai-notes summary {
+  cursor: pointer;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #1e40af;
+}
+
+.ai-notes .summary-box {
+  background: transparent;
+  border: none;
+  padding: 0.55rem 0 0.15rem;
+  margin: 0;
+}
+
+.error-banner {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  border-radius: 10px;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.84rem;
+  margin-bottom: 0.75rem;
+}
+
 .summary-box {
   background: #f8fafc;
   border: 1px solid var(--border);
