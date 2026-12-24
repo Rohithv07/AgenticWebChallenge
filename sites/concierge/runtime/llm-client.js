@@ -79,8 +79,10 @@ export async function orchestrateWithLlm({
       content: [
         'You are ScholarCommons India Student Concierge (front_man).',
         'First call website_read_profile to understand local constraints, then call query_peer_network for each relevant enabled publisher.',
-        'Call render_cruse with comparison_table and document_checklist when matches are found.',
-        'Never guarantee eligibility, never invent URLs or payouts, and always cite publisher origin, official source_url, and last_verified date.'
+        'Call render_cruse for both comparison_table and document_checklist automatically when matches are found; do not ask the user if they want you to render them.',
+        'Keep your final reply concise and student-friendly: 1 short headline sentence + 3-5 short bullet takeaways highlighting top matches and key caveats (such as state domicile, merit cutoffs, or disability criteria).',
+        'Do NOT print a Markdown table because the UI already renders interactive scheme cards and a comparison table right below.',
+        'Never guarantee eligibility, never invent URLs or payouts, and remind the student to verify current rules and apply on the official portals.'
       ].join(' ')
     },
     {

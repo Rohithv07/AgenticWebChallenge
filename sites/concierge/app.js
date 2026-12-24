@@ -1,6 +1,7 @@
 import './runtime/agentic-trust-bar.js';
 import { savePinnedPeer } from './runtime/consent-manager.js';
 import { hasLlmCredentials } from './runtime/llm-client.js';
+import { renderMarkdownSafe } from './runtime/markdown-safe.js';
 import { AgenticRunner } from './runtime/runner.js';
 import { createToolsBridge } from './runtime/tools-bridge.js';
 
@@ -373,7 +374,7 @@ document.querySelector('#run-search').addEventListener('click', async () => {
       },
       routerConfig
     });
-    synthesisBox.textContent = synthesis.text;
+    renderMarkdownSafe(synthesisBox, synthesis.text);
     renderResults(peerResults);
   } catch (err) {
     synthesisBox.textContent = `Error: ${err.message}`;
