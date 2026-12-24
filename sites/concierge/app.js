@@ -144,7 +144,13 @@ function renderResults(peerResults) {
 
       const badge = document.createElement('span');
       badge.className = 'badge';
-      badge.textContent = `Source: ${peer.peerOrigin}`;
+      const friendlySource = (peer.publisher || peer.peerOrigin)
+        .replace(/^ScholarCommons\s+/i, '')
+        .replace(/\s+Reference Index$/i, '');
+      badge.textContent = document.body.classList.contains('inspector-on')
+        ? `${friendlySource} (${peer.peerOrigin})`
+        : friendlySource;
+      badge.title = `Origin: ${peer.peerOrigin}`;
 
       const verifyTag = document.createElement('span');
       verifyTag.className = 'badge';
@@ -189,7 +195,8 @@ function renderResults(peerResults) {
       saveBtn.addEventListener('click', () => {
         toolsBridge.website_add_to_shortlist.execute({
           ...scheme,
-          origin: peer.peerOrigin
+          origin: peer.peerOrigin,
+          publisher: friendlySource
         });
       });
 
