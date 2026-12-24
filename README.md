@@ -41,11 +41,11 @@ To satisfy **MVP Spec §6 cross-origin interoperability** (browsers treat `user.
 
 | Origin Role | Monorepo Folder | Hosting Platform | Example Origin |
 | :--- | :--- | :--- | :--- |
-| **User Concierge (Caller)** | `sites/concierge/` | **GitHub Pages** | `https://<user>.github.io/<repo>/` |
-| **Publisher 1: Central & AICTE Index** | `sites/peer-central/` | **Cloudflare Pages** | `https://scholarcommons-central.pages.dev/` |
-| **Publisher 2: State Schemes Index** | `sites/peer-state/` | **Cloudflare Pages** | `https://scholarcommons-state.pages.dev/` |
-| **Publisher 3: Open CSR & Fellowships** | `sites/peer-csr/` | **Cloudflare Pages** | `https://scholarcommons-csr.pages.dev/` |
-| **Hostile Test Peer (Demo/QA)** | `sites/peer-hostile/` | **Cloudflare Pages** | `https://scholarcommons-hostile.pages.dev/` |
+| **User Concierge (Caller)** | `sites/concierge/` | **GitHub Pages** | `https://rohithv07.github.io/AgenticWebChallenge/` |
+| **Publisher 1: Central & AICTE Index** | `sites/peer-central/` | **Cloudflare Pages** | `https://agenticwebchallenge.pages.dev/` |
+| **Publisher 2: State Schemes Index** | `sites/peer-state/` | **Cloudflare Pages** | `https://agenticwebchallenge-peerstate.pages.dev/` |
+| **Publisher 3: Open CSR & Fellowships** | `sites/peer-csr/` | **Cloudflare Pages** | `https://agenticwebchallenge-peer-csr.pages.dev/` |
+| **Hostile Test Peer (Demo/QA)** | `sites/peer-hostile/` | **Cloudflare Pages** | `https://agenticwebchallenge-peer-hostile.pages.dev/` |
 
 - **Local Development:** Run static servers on separate ports (`127.0.0.1:8000` through `:8004`) so browsers enforce real cross-origin CORS and Consent Cards locally.
 - **CORS Headers:** GitHub Pages serves `Access-Control-Allow-Origin: *` automatically; Cloudflare Pages sites include a `_headers` file explicitly enabling CORS on `agent-manifest.json`, `links.json`, `networks/*.json`, and `data/*.json`.

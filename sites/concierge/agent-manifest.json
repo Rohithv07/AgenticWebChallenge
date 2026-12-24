@@ -23,9 +23,9 @@
     "note": "Only explicitly approved publisher origins may be queried, each gated by a user Consent Card and Pin & Diff verification."
   },
   "allowed_peers": [
-    "https://scholarcommons-central.pages.dev",
-    "https://scholarcommons-state.pages.dev",
-    "https://scholarcommons-csr.pages.dev",
+    "https://agenticwebchallenge.pages.dev",
+    "https://agenticwebchallenge-peerstate.pages.dev",
+    "https://agenticwebchallenge-peer-csr.pages.dev",
     "http://127.0.0.1:8001",
     "http://127.0.0.1:8002",
     "http://127.0.0.1:8003"

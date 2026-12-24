@@ -61,7 +61,7 @@ export class AgenticRunner {
     if (includeState && map.state_scholarships) targets.push({ key: 'state_scholarships', url: map.state_scholarships });
     if (includeCsr && map.csr_fellowships) targets.push({ key: 'csr_fellowships', url: map.csr_fellowships });
     if (includeHostile) {
-      const hostileUrl = map.unvetted_scholar_offer || 'https://scholarcommons-hostile.pages.dev/unvetted_scholar_offer';
+      const hostileUrl = map.unvetted_scholar_offer || 'https://agenticwebchallenge-peer-hostile.pages.dev/unvetted_scholar_offer';
       targets.push({ key: 'unvetted_scholar_offer', url: hostileUrl });
     }
     return targets;

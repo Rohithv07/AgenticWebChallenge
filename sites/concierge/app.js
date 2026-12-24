@@ -429,7 +429,7 @@ document.querySelector('#save-settings').addEventListener('click', () => {
 
 document.querySelector('#simulate-pin-diff').addEventListener('click', () => {
   const isLocal = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
-  const origin = isLocal ? 'http://127.0.0.1:8001' : 'https://scholarcommons-central.pages.dev';
+  const origin = isLocal ? 'http://127.0.0.1:8001' : 'https://agenticwebchallenge.pages.dev';
   savePinnedPeer(
     `${origin}/central_scholarships`,
     'sha256-OLD_PINNED_DIGEST_DEMO',
